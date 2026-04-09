@@ -1,0 +1,120 @@
+/* ========== 全局重置 ========== */
+* {
+  margin: 0;               /* 清除所有元素的默认外边距 */
+  padding: 0;              /* 清除所有元素的默认内边距 */
+  box-sizing: border-box;  /* 让 width/height 包含 padding 和 border，方便计算尺寸 */
+}
+
+/* ========== 应用容器 ========== */
+.app {
+  max-width: 800px;        /* 最大宽度 800px，超出则不再变宽 */
+  margin: 0 auto;          /* 水平居中（上下边距 0，左右自动） */
+  height: 100vh;           /* 占满整个视口高度（vh = viewport height） */
+  display: flex;           /* 使用 Flexbox 弹性布局 */
+  flex-direction: column;  /* 子元素从上到下垂直排列 */
+}
+
+/* ========== 顶部标题栏 ========== */
+.app-header {
+  padding: 16px;                       /* 四周内边距 */
+  border-bottom: 1px solid #e5e5e5;    /* 底部灰色分割线 */
+}
+
+/* ========== 聊天主容器 ========== */
+.chat-container {
+  flex: 1;                 /* 占据剩余所有空间（header 和 input 之间） */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;        /* 隐藏溢出内容（滚动由子元素处理） */
+}
+
+/* ========== 消息列表区域 ========== */
+.chat-messages {
+  flex: 1;                 /* 占据聊天容器的剩余空间 */
+  overflow-y: auto;        /* 内容超出时显示垂直滚动条 */
+  padding: 16px;
+}
+
+/* ========== 单条消息气泡（通用样式） ========== */
+.message {
+  margin-bottom: 16px;     /* 消息之间的间距 */
+  padding: 12px 16px;      /* 气泡内边距 */
+  border-radius: 12px;     /* 圆角，让气泡看起来更柔和 */
+  max-width: 80%;          /* 最大宽度为父容器的 80%，避免气泡太宽 */
+}
+
+/* 用户消息：蓝色背景，靠右对齐 */
+.message.user {
+  background: #007aff;     /* iOS 风格蓝色 */
+  color: white;
+  margin-left: auto;       /* 推到右侧（Flexbox 技巧） */
+}
+
+/* AI 助手消息：灰色背景，靠左对齐（默认） */
+.message.assistant {
+  background: #f1f1f1;
+  color: #333;
+}
+
+/* 引用来源文字 */
+.sources {
+  font-size: 12px;         /* 小号字体 */
+  color: #888;             /* 灰色，不抢眼 */
+  margin-top: 8px;
+}
+
+/* ========== 底部输入区域 ========== */
+.chat-input {
+  display: flex;           /* 输入框和按钮水平排列 */
+  gap: 8px;                /* 元素之间的间距 */
+  padding: 16px;
+  border-top: 1px solid #e5e5e5;  /* 顶部分割线 */
+}
+
+/* 文本输入框 */
+.chat-input input {
+  flex: 1;                 /* 占据剩余宽度（按钮之外的空间） */
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;           /* 去掉浏览器默认的聚焦蓝色边框 */
+}
+
+/* 发送按钮 */
+.chat-input button {
+  padding: 10px 20px;
+  background: #007aff;
+  color: white;
+  border: none;            /* 去掉默认边框 */
+  border-radius: 8px;
+  cursor: pointer;         /* 鼠标悬停时显示手型光标 */
+}
+
+/* 发送按钮禁用状态 */
+.chat-input button:disabled {
+  opacity: 0.5;            /* 半透明，表示不可用 */
+  cursor: not-allowed;     /* 鼠标显示禁止图标 */
+}
+
+/* ========== 文件上传区域 ========== */
+.upload-area {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* 上传按钮 */
+.upload-area button {
+  padding: 8px 16px;
+  background: #f5f5f5;
+  border: 1px dashed #ccc; /* 虚线边框，暗示「拖拽/点击上传」 */
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* 上传结果文字 */
+.upload-results p {
+  font-size: 13px;
+  color: #666;
+  margin-top: 4px;
+}
